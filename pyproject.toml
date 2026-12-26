@@ -1,0 +1,14 @@
+[project]
+name = "migreplay"
+version = "0.1.0"
+description = "Replay a project's SQL migrations on an empty PostgreSQL and list every lock and table rewrite"
+requires-python = ">=3.11"
+dependencies = ["psycopg[binary]", "pglast"]
+license = {text = "MIT"}
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

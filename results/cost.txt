@@ -1,0 +1,32 @@
+psql:/tmp/cost.sql:3: NOTICE:  database "cost" does not exist, skipping
+ table  | indexes 
+--------+---------
+ 444 MB | 247 MB
+(1 row)
+
+   17672 ms, REWRITE    | timestamptz(3) | alter table orders alter created type timestamptz(3)
+
+   17944 ms, REWRITE    | timestamptz, USING | alter table orders alter created type timestamptz using created at time zone 'UTC'
+
+    2036 ms, no rewrite | timestamptz, plain | alter table orders alter created type timestamptz
+
+    8507 ms, REWRITE    | enum: drop a value | alter table orders alter status type st2 using status::text::st2
+
+       5 ms, no rewrite | enum: check instead | alter table orders add constraint no_gone check (status <> 'gone') not valid
+
+    8728 ms, REWRITE    | int to bigint | alter table orders alter id type bigint
+
+    8409 ms, REWRITE    | text to varchar(255) | alter table orders alter note type varchar(255)
+
+       3 ms, no rewrite | text: check instead | alter table orders add constraint short check (length(note) <= 255) not valid
+
+   11635 ms, REWRITE    | volatile default | alter table orders add ref uuid default gen_random_uuid()
+
+       0 ms, no rewrite | uuid, no default | alter table orders add ref uuid
+
+    1293 ms, no rewrite | index, plain (blocks writes) | create index on orders (qty)
+
+    8390 ms, REWRITE    | timestamptz, plain, session not UTC | alter table orders alter created type timestamptz
+
+       1 ms, no rewrite | timestamptz, plain, no index on it | alter table orders alter created type timestamptz
+

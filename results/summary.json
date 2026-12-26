@@ -1,0 +1,1505 @@
+{
+ "sets": 138,
+ "complete": 104,
+ "stopped_after_10_or_more": 9,
+ "used": 113,
+ "files": 16431,
+ "statements": 77187,
+ "type_changes": [
+  [
+   "to an enum or domain",
+   163
+  ],
+  [
+   "text or varchar to a shorter varchar(n)",
+   82
+  ],
+  [
+   "bigger integer",
+   74
+  ],
+  [
+   "other",
+   71
+  ],
+  [
+   "to json or jsonb",
+   45
+  ],
+  [
+   "timestamp to timestamptz with a USING expression",
+   40
+  ],
+  [
+   "timestamp to timestamptz(n): the (n) forces it",
+   37
+  ],
+  [
+   "enum or other type to text",
+   33
+  ],
+  [
+   "integer to text",
+   27
+  ],
+  [
+   "timestamptz to timestamp",
+   23
+  ],
+  [
+   "uuid to text",
+   5
+  ],
+  [
+   "timestamp precision lowered",
+   4
+  ],
+  [
+   "bigint to text",
+   3
+  ],
+  [
+   "jsonb to text",
+   3
+  ],
+  [
+   "json to text",
+   2
+  ],
+  [
+   "bytea to text",
+   1
+  ]
+ ],
+ "type_change_projects": {
+  "other": 29,
+  "bigger integer": 19,
+  "text or varchar to a shorter varchar(n)": 10,
+  "integer to text": 7,
+  "timestamptz to timestamp": 1,
+  "timestamp to timestamptz(n): the (n) forces it": 2,
+  "to an enum or domain": 34,
+  "to json or jsonb": 13,
+  "enum or other type to text": 15,
+  "timestamp precision lowered": 2,
+  "bigint to text": 2,
+  "timestamp to timestamptz with a USING expression": 3,
+  "bytea to text": 1,
+  "json to text": 1,
+  "uuid to text": 3,
+  "jsonb to text": 2
+ },
+ "avoidable": {
+  "statements that would not rewrite without the (n), session in UTC": 37
+ },
+ "tools": {
+  "prisma": 53,
+  "drizzle": 19,
+  "up.sql": 28,
+  "diesel": 13
+ },
+ "counts": {
+  "files that lock an existing table completely": 9475,
+  "files with something before them": 16293,
+  "foreign key without NOT VALID on an existing table": 4575,
+  "files that lock 5 or more existing tables": 322,
+  "CREATE INDEX without CONCURRENTLY on an existing table": 3260,
+  "SET NOT NULL": 239,
+  "rewrite: column type": 604,
+  "rewrite: new column default": 79,
+  "rewrite: new column default+column type": 2,
+  "rewrite: persistence": 4,
+  "rewrites only when the session is not in UTC": 13,
+  "rewrites only in UTC": 0
+ },
+ "projects": {
+  "foreign key": 94,
+  "5+ tables at once": 77,
+  "plain CREATE INDEX": 104,
+  "SET NOT NULL": 47,
+  "rewrite": 83
+ },
+ "rewrite_target_types": [
+  [
+   "varchar",
+   169
+  ],
+  [
+   "timestamptz",
+   117
+  ],
+  [
+   "bigint",
+   108
+  ],
+  [
+   "text",
+   80
+  ],
+  [
+   "timestamp",
+   56
+  ],
+  [
+   "jsonb",
+   41
+  ],
+  [
+   "bytea",
+   15
+  ],
+  [
+   "decimal",
+   11
+  ],
+  [
+   "numeric",
+   10
+  ],
+  [
+   "double precision",
+   9
+  ],
+  [
+   "json",
+   9
+  ],
+  [
+   "type new_logintype",
+   9
+  ],
+  [
+   "uuid",
+   6
+  ],
+  [
+   "actiontype_new",
+   6
+  ],
+  [
+   "float",
+   5
+  ],
+  [
+   "datasource_new",
+   4
+  ],
+  [
+   "inet",
+   4
+  ],
+  [
+   "authority_new",
+   4
+  ],
+  [
+   "projectrole",
+   3
+  ],
+  [
+   "projectalerttype_new",
+   3
+  ],
+  [
+   "boolean",
+   3
+  ],
+  [
+   "drop default",
+   3
+  ],
+  [
+   "new_app_sharing_level",
+   3
+  ],
+  [
+   "pg_catalog.text",
+   3
+  ],
+  [
+   "eventsource_new",
+   3
+  ]
+ ],
+ "examples": {
+  "varchar": [
+   "lobehub/lobehub",
+   "packages/database/migrations/0032_improve_agents_field.sql",
+   "ALTER TABLE \"agents\" ALTER COLUMN \"title\" SET DATA TYPE varchar(255)"
+  ],
+  "timestamptz": [
+   "toeverything/AFFiNE",
+   "packages/backend/server/migrations/20240813053919_use_timestamp_with_timezone/migration.sql",
+   "ALTER TABLE \"_data_migrations\" ALTER COLUMN \"started_at\" SET DATA TYPE TIMESTAMPTZ(3),\nALTER COLUMN \"finished_at\" SET DATA TYPE TIMESTAMPTZ(3)"
+  ],
+  "bigint": [
+   "paperclipai/paperclip",
+   "packages/db/src/migrations/0227_modern_pandemic.sql",
+   "ALTER TABLE \"heartbeat_run_events\" ALTER COLUMN \"seq\" SET DATA TYPE bigint"
+  ],
+  "text": [
+   "lobehub/lobehub",
+   "packages/database/migrations/0081_switch_forgien_key_to_id_nanoid.sql",
+   "ALTER TABLE \"rag_eval_dataset_records\" ALTER COLUMN \"dataset_id\" SET DATA TYPE text"
+  ],
+  "timestamp": [
+   "toeverything/AFFiNE",
+   "packages/backend/server/migrations/20240731043837_standardize_table_columns/migration.sql",
+   "ALTER TABLE \"_data_migrations\" ALTER COLUMN \"id\" SET DATA TYPE VARCHAR,\nALTER COLUMN \"started_at\" SET DATA TYPE TIMESTAMP(3),\nALTER COLUMN \"finished_at\" SET DATA TYPE TIMESTAMP(3)"
+  ],
+  "jsonb": [
+   "umami-software/umami",
+   "prisma/migrations/12_update_report_parameter/migration.sql",
+   "ALTER TABLE \"report\"\nALTER COLUMN \"parameters\" SET DATA TYPE JSONB USING parameters::JSONB"
+  ],
+  "bytea": [
+   "coder/coder",
+   "coderd/database/migrations/000388_oauth_app_byte_reg_access_token.up.sql",
+   "ALTER TABLE oauth2_provider_apps\n\tALTER COLUMN registration_access_token\n\t\tSET DATA TYPE bytea\n\t\tUSING decode(registration_access_token, 'escape')"
+  ],
+  "decimal": [
+   "documenso/documenso",
+   "packages/prisma/migrations/20230621133446_migrate_field_position_to_float/migration.sql",
+   "ALTER TABLE \"Field\" ALTER COLUMN \"positionX\" SET DEFAULT 0,\nALTER COLUMN \"positionX\" SET DATA TYPE DECIMAL(65,30),\nALTER COLUMN \"positionY\" SET DEFAULT 0,\nALTER COLUMN \"positionY\" SET DATA TYPE DECIMA"
+  ],
+  "numeric": [
+   "paperclipai/paperclip",
+   "packages/db/src/migrations/0312_easy_eternity.sql",
+   "ALTER TABLE \"agent_runtime_state\" ALTER COLUMN \"total_cost_cents\" SET DATA TYPE numeric(24, 7)"
+  ],
+  "double precision": [
+   "yangshun/tech-interview-handbook",
+   "apps/portal/prisma/migrations/20221014205230_/migration.sql",
+   "ALTER TABLE \"OffersAnalysis\" ALTER COLUMN \"overallPercentile\" SET DATA TYPE DOUBLE PRECISION,\nALTER COLUMN \"companyPercentile\" SET DATA TYPE DOUBLE PRECISION"
+  ],
+  "json": [
+   "langfuse/langfuse",
+   "packages/shared/prisma/migrations/20241015110145_prompts_config_to_JSON/migration.sql",
+   "ALTER TABLE prompts ALTER COLUMN config TYPE JSON USING config::JSON"
+  ],
+  "type new_logintype": [
+   "coder/coder",
+   "coderd/database/migrations/000057_api_key_token.up.sql",
+   "ALTER TABLE users\n\tALTER COLUMN login_type DROP DEFAULT,\n\tALTER COLUMN login_type TYPE new_logintype USING (login_type::text::new_logintype),\n\tALTER COLUMN login_type SET DEFAULT 'password'::new_login"
+  ]
+ },
+ "timezone_projects": {
+  "theatre-js/theatre": 1,
+  "concourse/concourse": 10,
+  "windmill-labs/windmill": 2
+ },
+ "failures": [
+  [
+   "UndefinedTable: relation \"\u2026\" does not exist",
+   5
+  ],
+  [
+   "InvalidSchemaName: schema \"\u2026\" does not exist",
+   4
+  ],
+  [
+   "UndefinedObject: type \"\u2026\" does not exist",
+   4
+  ],
+  [
+   "parse: syntax error at or near \"\u2026\", at index 13",
+   3
+  ],
+  [
+   "FeatureNotSupported: extension \"\u2026\" is not available",
+   2
+  ],
+  [
+   "InvalidTransactionTermination: invalid transaction termination",
+   2
+  ],
+  [
+   "parse: syntax error at or near \"\u2026\", at index 27",
+   1
+  ],
+  [
+   "UndefinedObject: operator class \"\u2026\" does not exist for access method \"\u2026\"",
+   1
+  ],
+  [
+   "parse: syntax error at or near \"\u2026\", at index 638",
+   1
+  ],
+  [
+   "UndefinedFunction: function json_each(json, unknown) does not exist",
+   1
+  ],
+  [
+   "parse: syntax error at or near \"\u2026\", at index 107",
+   1
+  ],
+  [
+   "DuplicateTable: relation \"\u2026\" already exists",
+   1
+  ],
+  [
+   "parse: syntax error at or near \"\u2026\", at index 120",
+   1
+  ],
+  [
+   "UndefinedTable: table \"\u2026\" does not exist",
+   1
+  ],
+  [
+   "parse: syntax error at or near \"\u2026\", at index 70",
+   1
+  ],
+  [
+   "InvalidParameterValue: extension \"\u2026\" has no update path from version \"\u2026\" to version \"\u2026\"",
+   1
+  ],
+  [
+   "parse: syntax error at or near \"\u2026\", at index 241",
+   1
+  ],
+  [
+   "InvalidParameterValue: unrecognized parameter \"\u2026\"",
+   1
+  ],
+  [
+   "parse: syntax error at or near \"\u2026\"AiActAssessment_appId_idx\"\u2026\", at index 59243",
+   1
+  ],
+  [
+   "UndefinedObject: role \"\u2026\" does not exist",
+   1
+  ]
+ ],
+ "per_project": [
+  {
+   "repo": "Significant-Gravitas/AutoGPT",
+   "stars": 188744,
+   "tool": "prisma",
+   "files": 371,
+   "complete": false,
+   "rewrites": 7,
+   "rewriting_files": 4,
+   "most_tables_locked": 14
+  },
+  {
+   "repo": "yangshun/tech-interview-handbook",
+   "stars": 144139,
+   "tool": "prisma",
+   "files": 51,
+   "complete": true,
+   "rewrites": 2,
+   "rewriting_files": 2,
+   "most_tables_locked": 10
+  },
+  {
+   "repo": "paperclipai/paperclip",
+   "stars": 124552,
+   "tool": "drizzle",
+   "files": 584,
+   "complete": true,
+   "rewrites": 10,
+   "rewriting_files": 4,
+   "most_tables_locked": 9
+  },
+  {
+   "repo": "lobehub/lobehub",
+   "stars": 86944,
+   "tool": "drizzle",
+   "files": 264,
+   "complete": true,
+   "rewrites": 19,
+   "rewriting_files": 7,
+   "most_tables_locked": 70
+  },
+  {
+   "repo": "toeverything/AFFiNE",
+   "stars": 83335,
+   "tool": "prisma",
+   "files": 127,
+   "complete": true,
+   "rewrites": 51,
+   "rewriting_files": 5,
+   "most_tables_locked": 31
+  },
+  {
+   "repo": "hoppscotch/hoppscotch",
+   "stars": 81218,
+   "tool": "prisma",
+   "files": 22,
+   "complete": true,
+   "rewrites": 14,
+   "rewriting_files": 1,
+   "most_tables_locked": 14
+  },
+  {
+   "repo": "dani-garcia/vaultwarden",
+   "stars": 73349,
+   "tool": "diesel",
+   "files": 61,
+   "complete": true,
+   "rewrites": 23,
+   "rewriting_files": 3,
+   "most_tables_locked": 13
+  },
+  {
+   "repo": "multica-ai/multica",
+   "stars": 61870,
+   "tool": "up.sql",
+   "files": 474,
+   "complete": false,
+   "rewrites": 1,
+   "rewriting_files": 1,
+   "most_tables_locked": 15
+  },
+  {
+   "repo": "calcom/cal.diy",
+   "stars": 51110,
+   "tool": "prisma",
+   "files": 595,
+   "complete": true,
+   "rewrites": 8,
+   "rewriting_files": 5,
+   "most_tables_locked": 13
+  },
+  {
+   "repo": "juspay/hyperswitch",
+   "stars": 47091,
+   "tool": "diesel",
+   "files": 550,
+   "complete": false,
+   "rewrites": 40,
+   "rewriting_files": 19,
+   "most_tables_locked": 13
+  },
+  {
+   "repo": "umami-software/umami",
+   "stars": 41053,
+   "tool": "prisma",
+   "files": 27,
+   "complete": true,
+   "rewrites": 4,
+   "rewriting_files": 2,
+   "most_tables_locked": 10
+  },
+  {
+   "repo": "mattermost/mattermost",
+   "stars": 39956,
+   "tool": "up.sql",
+   "files": 247,
+   "complete": true,
+   "rewrites": 12,
+   "rewriting_files": 8,
+   "most_tables_locked": 4
+  },
+  {
+   "repo": "langfuse/langfuse",
+   "stars": 39078,
+   "tool": "prisma",
+   "files": 542,
+   "complete": true,
+   "rewrites": 11,
+   "rewriting_files": 8,
+   "most_tables_locked": 8
+  },
+  {
+   "repo": "simstudioai/sim",
+   "stars": 30375,
+   "tool": "drizzle",
+   "files": 544,
+   "complete": true,
+   "rewrites": 13,
+   "rewriting_files": 9,
+   "most_tables_locked": 15
+  },
+  {
+   "repo": "goharbor/harbor",
+   "stars": 30278,
+   "tool": "up.sql",
+   "files": 39,
+   "complete": true,
+   "rewrites": 13,
+   "rewriting_files": 4,
+   "most_tables_locked": 11
+  },
+  {
+   "repo": "authelia/authelia",
+   "stars": 30019,
+   "tool": "up.sql",
+   "files": 41,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 16
+  },
+  {
+   "repo": "super-productivity/super-productivity",
+   "stars": 24955,
+   "tool": "prisma",
+   "files": 33,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 2
+  },
+  {
+   "repo": "neondatabase/neon",
+   "stars": 23566,
+   "tool": "diesel",
+   "files": 25,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 1
+  },
+  {
+   "repo": "teableio/teable",
+   "stars": 22134,
+   "tool": "prisma",
+   "files": 157,
+   "complete": true,
+   "rewrites": 4,
+   "rewriting_files": 2,
+   "most_tables_locked": 4
+  },
+  {
+   "repo": "linkwarden/linkwarden",
+   "stars": 20855,
+   "tool": "prisma",
+   "files": 108,
+   "complete": true,
+   "rewrites": 2,
+   "rewriting_files": 2,
+   "most_tables_locked": 9
+  },
+  {
+   "repo": "windmill-labs/windmill",
+   "stars": 19270,
+   "tool": "up.sql",
+   "files": 565,
+   "complete": false,
+   "rewrites": 19,
+   "rewriting_files": 16,
+   "most_tables_locked": 16
+  },
+  {
+   "repo": "wasp-lang/wasp",
+   "stars": 18851,
+   "tool": "prisma",
+   "files": 16,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 2
+  },
+  {
+   "repo": "coder/coder",
+   "stars": 17728,
+   "tool": "up.sql",
+   "files": 664,
+   "complete": true,
+   "rewrites": 46,
+   "rewriting_files": 35,
+   "most_tables_locked": 9
+  },
+  {
+   "repo": "triggerdotdev/trigger.dev",
+   "stars": 17018,
+   "tool": "prisma",
+   "files": 914,
+   "complete": true,
+   "rewrites": 17,
+   "rewriting_files": 15,
+   "most_tables_locked": 39
+  },
+  {
+   "repo": "documenso/documenso",
+   "stars": 16194,
+   "tool": "prisma",
+   "files": 174,
+   "complete": true,
+   "rewrites": 5,
+   "rewriting_files": 4,
+   "most_tables_locked": 14
+  },
+  {
+   "repo": "amplication/amplication",
+   "stars": 16003,
+   "tool": "prisma",
+   "files": 135,
+   "complete": true,
+   "rewrites": 5,
+   "rewriting_files": 5,
+   "most_tables_locked": 9
+  },
+  {
+   "repo": "plandex-ai/plandex",
+   "stars": 15942,
+   "tool": "up.sql",
+   "files": 25,
+   "complete": true,
+   "rewrites": 2,
+   "rewriting_files": 2,
+   "most_tables_locked": 5
+  },
+  {
+   "repo": "LemmyNet/lemmy",
+   "stars": 14730,
+   "tool": "diesel",
+   "files": 352,
+   "complete": true,
+   "rewrites": 22,
+   "rewriting_files": 14,
+   "most_tables_locked": 65
+  },
+  {
+   "repo": "elie222/inbox-zero",
+   "stars": 13455,
+   "tool": "prisma",
+   "files": 336,
+   "complete": true,
+   "rewrites": 10,
+   "rewriting_files": 4,
+   "most_tables_locked": 15
+  },
+  {
+   "repo": "formbricks/formbricks",
+   "stars": 13451,
+   "tool": "prisma",
+   "files": 270,
+   "complete": true,
+   "rewrites": 12,
+   "rewriting_files": 11,
+   "most_tables_locked": 11
+  },
+  {
+   "repo": "theatre-js/theatre",
+   "stars": 13446,
+   "tool": "prisma",
+   "files": 16,
+   "complete": true,
+   "rewrites": 1,
+   "rewriting_files": 1,
+   "most_tables_locked": 5
+  },
+  {
+   "repo": "elie222/rakazo",
+   "stars": 12646,
+   "tool": "prisma",
+   "files": 506,
+   "complete": true,
+   "rewrites": 1,
+   "rewriting_files": 1,
+   "most_tables_locked": 58
+  },
+  {
+   "repo": "trycompai/crm",
+   "stars": 12527,
+   "tool": "prisma",
+   "files": 61,
+   "complete": true,
+   "rewrites": 1,
+   "rewriting_files": 1,
+   "most_tables_locked": 5
+  },
+  {
+   "repo": "quickwit-oss/quickwit",
+   "stars": 11893,
+   "tool": "up.sql",
+   "files": 28,
+   "complete": true,
+   "rewrites": 2,
+   "rewriting_files": 2,
+   "most_tables_locked": 3
+  },
+  {
+   "repo": "blinkospace/blinko",
+   "stars": 11319,
+   "tool": "prisma",
+   "files": 30,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 2
+  },
+  {
+   "repo": "Mail-0/Zero",
+   "stars": 10942,
+   "tool": "drizzle",
+   "files": 41,
+   "complete": true,
+   "rewrites": 1,
+   "rewriting_files": 1,
+   "most_tables_locked": 6
+  },
+  {
+   "repo": "baptisteArno/typebot.io",
+   "stars": 10786,
+   "tool": "prisma",
+   "files": 88,
+   "complete": true,
+   "rewrites": 10,
+   "rewriting_files": 3,
+   "most_tables_locked": 6
+  },
+  {
+   "repo": "chaitin/PandaWiki",
+   "stars": 10713,
+   "tool": "up.sql",
+   "files": 38,
+   "complete": true,
+   "rewrites": 1,
+   "rewriting_files": 1,
+   "most_tables_locked": 2
+  },
+  {
+   "repo": "superplanehq/superplane",
+   "stars": 10707,
+   "tool": "up.sql",
+   "files": 398,
+   "complete": true,
+   "rewrites": 1,
+   "rewriting_files": 1,
+   "most_tables_locked": 3
+  },
+  {
+   "repo": "instantdb/instant",
+   "stars": 10590,
+   "tool": "up.sql",
+   "files": 126,
+   "complete": true,
+   "rewrites": 4,
+   "rewriting_files": 4,
+   "most_tables_locked": 6
+  },
+  {
+   "repo": "evolution-foundation/evolution-api",
+   "stars": 10429,
+   "tool": "prisma",
+   "files": 65,
+   "complete": true,
+   "rewrites": 3,
+   "rewriting_files": 2,
+   "most_tables_locked": 8
+  },
+  {
+   "repo": "ghostfolio/ghostfolio",
+   "stars": 9907,
+   "tool": "prisma",
+   "files": 136,
+   "complete": true,
+   "rewrites": 11,
+   "rewriting_files": 5,
+   "most_tables_locked": 10
+  },
+  {
+   "repo": "papermark/papermark",
+   "stars": 9559,
+   "tool": "prisma",
+   "files": 133,
+   "complete": true,
+   "rewrites": 2,
+   "rewriting_files": 1,
+   "most_tables_locked": 7
+  },
+  {
+   "repo": "webstudio-is/webstudio",
+   "stars": 9260,
+   "tool": "prisma",
+   "files": 91,
+   "complete": false,
+   "rewrites": 3,
+   "rewriting_files": 3,
+   "most_tables_locked": 4
+  },
+  {
+   "repo": "concourse/concourse",
+   "stars": 7950,
+   "tool": "up.sql",
+   "files": 152,
+   "complete": true,
+   "rewrites": 32,
+   "rewriting_files": 8,
+   "most_tables_locked": 12
+  },
+  {
+   "repo": "MystenLabs/sui",
+   "stars": 7790,
+   "tool": "diesel",
+   "files": 40,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 4
+  },
+  {
+   "repo": "vas3k/TaxHacker",
+   "stars": 6958,
+   "tool": "prisma",
+   "files": 10,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 2
+  },
+  {
+   "repo": "hexclave/hexclave",
+   "stars": 6906,
+   "tool": "prisma",
+   "files": 107,
+   "complete": false,
+   "rewrites": 4,
+   "rewriting_files": 3,
+   "most_tables_locked": 26
+  },
+  {
+   "repo": "weave-os/router",
+   "stars": 6534,
+   "tool": "up.sql",
+   "files": 180,
+   "complete": true,
+   "rewrites": 1,
+   "rewriting_files": 1,
+   "most_tables_locked": 0
+  },
+  {
+   "repo": "AienTech/dossier",
+   "stars": 6357,
+   "tool": "prisma",
+   "files": 73,
+   "complete": true,
+   "rewrites": 4,
+   "rewriting_files": 1,
+   "most_tables_locked": 8
+  },
+  {
+   "repo": "junhoyeo/tokscale",
+   "stars": 6098,
+   "tool": "drizzle",
+   "files": 40,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 3
+  },
+  {
+   "repo": "devtron-labs/devtron",
+   "stars": 5660,
+   "tool": "up.sql",
+   "files": 388,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 6
+  },
+  {
+   "repo": "lukevella/rallly",
+   "stars": 5416,
+   "tool": "prisma",
+   "files": 188,
+   "complete": true,
+   "rewrites": 6,
+   "rewriting_files": 6,
+   "most_tables_locked": 7
+  },
+  {
+   "repo": "boxyhq/saas-starter-kit",
+   "stars": 4974,
+   "tool": "prisma",
+   "files": 11,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 1
+  },
+  {
+   "repo": "matter-labs/zksync",
+   "stars": 4906,
+   "tool": "diesel",
+   "files": 57,
+   "complete": true,
+   "rewrites": 7,
+   "rewriting_files": 7,
+   "most_tables_locked": 5
+  },
+  {
+   "repo": "briefercloud/briefer",
+   "stars": 4322,
+   "tool": "prisma",
+   "files": 40,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 10
+  },
+  {
+   "repo": "lumina-ai-inc/chunkr",
+   "stars": 4160,
+   "tool": "diesel",
+   "files": 24,
+   "complete": true,
+   "rewrites": 1,
+   "rewriting_files": 1,
+   "most_tables_locked": 8
+  },
+  {
+   "repo": "rust-lang/crates.io",
+   "stars": 3813,
+   "tool": "diesel",
+   "files": 121,
+   "complete": false,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 5
+  },
+  {
+   "repo": "nextlevelbuilder/goclaw",
+   "stars": 3747,
+   "tool": "up.sql",
+   "files": 99,
+   "complete": true,
+   "rewrites": 8,
+   "rewriting_files": 8,
+   "most_tables_locked": 43
+  },
+  {
+   "repo": "lmnr-ai/lmnr",
+   "stars": 3599,
+   "tool": "drizzle",
+   "files": 142,
+   "complete": true,
+   "rewrites": 3,
+   "rewriting_files": 2,
+   "most_tables_locked": 20
+  },
+  {
+   "repo": "svix/svix-webhooks",
+   "stars": 3542,
+   "tool": "up.sql",
+   "files": 16,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 2
+  },
+  {
+   "repo": "matter-labs/zksync-era",
+   "stars": 3231,
+   "tool": "up.sql",
+   "files": 277,
+   "complete": true,
+   "rewrites": 2,
+   "rewriting_files": 1,
+   "most_tables_locked": 13
+  },
+  {
+   "repo": "graphprotocol/graph-node",
+   "stars": 3170,
+   "tool": "diesel",
+   "files": 125,
+   "complete": true,
+   "rewrites": 4,
+   "rewriting_files": 4,
+   "most_tables_locked": 11
+  },
+  {
+   "repo": "DefGuard/defguard",
+   "stars": 2976,
+   "tool": "up.sql",
+   "files": 134,
+   "complete": true,
+   "rewrites": 10,
+   "rewriting_files": 7,
+   "most_tables_locked": 9
+  },
+  {
+   "repo": "connorgallopo/Tracearr",
+   "stars": 2805,
+   "tool": "drizzle",
+   "files": 138,
+   "complete": true,
+   "rewrites": 5,
+   "rewriting_files": 4,
+   "most_tables_locked": 5
+  },
+  {
+   "repo": "devflowinc/trieve",
+   "stars": 2734,
+   "tool": "diesel",
+   "files": 198,
+   "complete": true,
+   "rewrites": 2,
+   "rewriting_files": 1,
+   "most_tables_locked": 9
+  },
+  {
+   "repo": "agentes-chat/agentes-chat",
+   "stars": 2471,
+   "tool": "drizzle",
+   "files": 507,
+   "complete": true,
+   "rewrites": 14,
+   "rewriting_files": 4,
+   "most_tables_locked": 13
+  },
+  {
+   "repo": "bex-co/bex",
+   "stars": 2468,
+   "tool": "up.sql",
+   "files": 460,
+   "complete": true,
+   "rewrites": 5,
+   "rewriting_files": 4,
+   "most_tables_locked": 11
+  },
+  {
+   "repo": "supabase/etl",
+   "stars": 2368,
+   "tool": "up.sql",
+   "files": 14,
+   "complete": true,
+   "rewrites": 2,
+   "rewriting_files": 1,
+   "most_tables_locked": 4
+  },
+  {
+   "repo": "rustrak/rustrak",
+   "stars": 2237,
+   "tool": "up.sql",
+   "files": 133,
+   "complete": true,
+   "rewrites": 14,
+   "rewriting_files": 5,
+   "most_tables_locked": 10
+  },
+  {
+   "repo": "ZhFahim/anchor",
+   "stars": 2023,
+   "tool": "prisma",
+   "files": 23,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 3
+  },
+  {
+   "repo": "YosemiteCrew/Yosemite-Crew",
+   "stars": 2017,
+   "tool": "prisma",
+   "files": 206,
+   "complete": true,
+   "rewrites": 1,
+   "rewriting_files": 1,
+   "most_tables_locked": 188
+  },
+  {
+   "repo": "BetterDB-inc/monitor",
+   "stars": 2009,
+   "tool": "prisma",
+   "files": 10,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 3
+  },
+  {
+   "repo": "Portabase/portabase",
+   "stars": 1996,
+   "tool": "drizzle",
+   "files": 121,
+   "complete": true,
+   "rewrites": 9,
+   "rewriting_files": 5,
+   "most_tables_locked": 13
+  },
+  {
+   "repo": "ZimengXiong/ExcaliDash",
+   "stars": 1957,
+   "tool": "prisma",
+   "files": 17,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 6
+  },
+  {
+   "repo": "IliasHad/orcah-studio",
+   "stars": 1893,
+   "tool": "prisma",
+   "files": 62,
+   "complete": true,
+   "rewrites": 6,
+   "rewriting_files": 4,
+   "most_tables_locked": 4
+  },
+  {
+   "repo": "adminsyspro/proxcenter-ui",
+   "stars": 1857,
+   "tool": "prisma",
+   "files": 121,
+   "complete": true,
+   "rewrites": 7,
+   "rewriting_files": 2,
+   "most_tables_locked": 6
+  },
+  {
+   "repo": "openshiporg/openship",
+   "stars": 1745,
+   "tool": "prisma",
+   "files": 18,
+   "complete": true,
+   "rewrites": 2,
+   "rewriting_files": 2,
+   "most_tables_locked": 2
+  },
+  {
+   "repo": "norish-recipes/norish",
+   "stars": 1683,
+   "tool": "drizzle",
+   "files": 104,
+   "complete": true,
+   "rewrites": 7,
+   "rewriting_files": 2,
+   "most_tables_locked": 23
+  },
+  {
+   "repo": "superloglabs/superlog",
+   "stars": 1542,
+   "tool": "drizzle",
+   "files": 132,
+   "complete": true,
+   "rewrites": 1,
+   "rewriting_files": 1,
+   "most_tables_locked": 8
+  },
+  {
+   "repo": "Arthi-chaud/Meelo",
+   "stars": 1455,
+   "tool": "prisma",
+   "files": 74,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 9
+  },
+  {
+   "repo": "meteroid-oss/meteroid",
+   "stars": 1399,
+   "tool": "diesel",
+   "files": 21,
+   "complete": false,
+   "rewrites": 10,
+   "rewriting_files": 3,
+   "most_tables_locked": 12
+  },
+  {
+   "repo": "sinamics/ztnet",
+   "stars": 1314,
+   "tool": "prisma",
+   "files": 69,
+   "complete": true,
+   "rewrites": 11,
+   "rewriting_files": 5,
+   "most_tables_locked": 7
+  },
+  {
+   "repo": "distr-sh/distr",
+   "stars": 1267,
+   "tool": "up.sql",
+   "files": 174,
+   "complete": true,
+   "rewrites": 3,
+   "rewriting_files": 3,
+   "most_tables_locked": 10
+  },
+  {
+   "repo": "0xfurai/peekaping",
+   "stars": 1247,
+   "tool": "up.sql",
+   "files": 43,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 4
+  },
+  {
+   "repo": "FranciscoMoretti/chat-js",
+   "stars": 1210,
+   "tool": "drizzle",
+   "files": 32,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 13
+  },
+  {
+   "repo": "mir-ashiq/canvix",
+   "stars": 1078,
+   "tool": "prisma",
+   "files": 17,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 2
+  },
+  {
+   "repo": "Rabithua/Rote",
+   "stars": 1056,
+   "tool": "drizzle",
+   "files": 46,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 7
+  },
+  {
+   "repo": "mr-karan/logchef",
+   "stars": 968,
+   "tool": "up.sql",
+   "files": 36,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 5
+  },
+  {
+   "repo": "elmohq/elmo",
+   "stars": 962,
+   "tool": "drizzle",
+   "files": 36,
+   "complete": true,
+   "rewrites": 2,
+   "rewriting_files": 1,
+   "most_tables_locked": 5
+  },
+  {
+   "repo": "busabase/busabase",
+   "stars": 926,
+   "tool": "drizzle",
+   "files": 58,
+   "complete": true,
+   "rewrites": 1,
+   "rewriting_files": 1,
+   "most_tables_locked": 2
+  },
+  {
+   "repo": "yaojingang/GEOInflow",
+   "stars": 917,
+   "tool": "prisma",
+   "files": 26,
+   "complete": true,
+   "rewrites": 4,
+   "rewriting_files": 2,
+   "most_tables_locked": 10
+  },
+  {
+   "repo": "swiftwave-org/swiftwave",
+   "stars": 915,
+   "tool": "up.sql",
+   "files": 24,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 2
+  },
+  {
+   "repo": "helixml/helix",
+   "stars": 833,
+   "tool": "up.sql",
+   "files": 14,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 0
+  },
+  {
+   "repo": "keyshade-xyz/keyshade",
+   "stars": 776,
+   "tool": "prisma",
+   "files": 66,
+   "complete": true,
+   "rewrites": 14,
+   "rewriting_files": 7,
+   "most_tables_locked": 8
+  },
+  {
+   "repo": "pdovhomilja/nextcrm-app",
+   "stars": 764,
+   "tool": "prisma",
+   "files": 74,
+   "complete": true,
+   "rewrites": 7,
+   "rewriting_files": 4,
+   "most_tables_locked": 5
+  },
+  {
+   "repo": "crawlseo/crawlseo",
+   "stars": 760,
+   "tool": "prisma",
+   "files": 24,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 2
+  },
+  {
+   "repo": "blacksky-algorithms/rsky",
+   "stars": 729,
+   "tool": "diesel",
+   "files": 30,
+   "complete": true,
+   "rewrites": 11,
+   "rewriting_files": 4,
+   "most_tables_locked": 4
+  },
+  {
+   "repo": "d-ivashchuk/cascade",
+   "stars": 655,
+   "tool": "prisma",
+   "files": 14,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 1
+  },
+  {
+   "repo": "Taskosaur/Taskosaur",
+   "stars": 641,
+   "tool": "prisma",
+   "files": 75,
+   "complete": true,
+   "rewrites": 1,
+   "rewriting_files": 1,
+   "most_tables_locked": 24
+  },
+  {
+   "repo": "velobase/velobase-harness",
+   "stars": 616,
+   "tool": "prisma",
+   "files": 63,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 3
+  },
+  {
+   "repo": "anna-is-cute/paste",
+   "stars": 615,
+   "tool": "diesel",
+   "files": 24,
+   "complete": true,
+   "rewrites": 2,
+   "rewriting_files": 2,
+   "most_tables_locked": 3
+  },
+  {
+   "repo": "CorgiCorner/bisibility",
+   "stars": 610,
+   "tool": "prisma",
+   "files": 217,
+   "complete": true,
+   "rewrites": 1,
+   "rewriting_files": 1,
+   "most_tables_locked": 6
+  },
+  {
+   "repo": "stackernews/stacker.news",
+   "stars": 532,
+   "tool": "prisma",
+   "files": 101,
+   "complete": false,
+   "rewrites": 1,
+   "rewriting_files": 1,
+   "most_tables_locked": 9
+  },
+  {
+   "repo": "intelligo-dev/intelligo",
+   "stars": 437,
+   "tool": "drizzle",
+   "files": 22,
+   "complete": true,
+   "rewrites": 4,
+   "rewriting_files": 1,
+   "most_tables_locked": 8
+  },
+  {
+   "repo": "dorylab/dory",
+   "stars": 411,
+   "tool": "drizzle",
+   "files": 80,
+   "complete": true,
+   "rewrites": 4,
+   "rewriting_files": 3,
+   "most_tables_locked": 13
+  },
+  {
+   "repo": "vemetric/vemetric",
+   "stars": 398,
+   "tool": "prisma",
+   "files": 40,
+   "complete": true,
+   "rewrites": 2,
+   "rewriting_files": 1,
+   "most_tables_locked": 6
+  },
+  {
+   "repo": "Raktim94/orderrestro",
+   "stars": 364,
+   "tool": "prisma",
+   "files": 111,
+   "complete": true,
+   "rewrites": 1,
+   "rewriting_files": 1,
+   "most_tables_locked": 3
+  },
+  {
+   "repo": "KunMoe/kun-galgame-patch",
+   "stars": 363,
+   "tool": "up.sql",
+   "files": 62,
+   "complete": true,
+   "rewrites": 39,
+   "rewriting_files": 2,
+   "most_tables_locked": 2
+  },
+  {
+   "repo": "mprove-io/mprove",
+   "stars": 340,
+   "tool": "drizzle",
+   "files": 54,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 3
+  },
+  {
+   "repo": "elevityadmin/trilli",
+   "stars": 64,
+   "tool": "up.sql",
+   "files": 91,
+   "complete": true,
+   "rewrites": 1,
+   "rewriting_files": 1,
+   "most_tables_locked": 3
+  },
+  {
+   "repo": "rcrdk/nextjs-fastify-saas-rbac",
+   "stars": 54,
+   "tool": "prisma",
+   "files": 16,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 7
+  },
+  {
+   "repo": "claroshq/claros",
+   "stars": 51,
+   "tool": "drizzle",
+   "files": 39,
+   "complete": true,
+   "rewrites": 0,
+   "rewriting_files": 0,
+   "most_tables_locked": 4
+  }
+ ]
+}
